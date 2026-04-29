@@ -18,29 +18,18 @@ The application code and scaffolding are provided. Your job is to complete the D
 
 # Project Overview
 
-<!-- Briefly describe what this application does in your own words.
-     What problem does it solve? What does a user interact with? -->
+This application is a simple full-stack web system. The user interacts with a web page served by Apache. When a request is made, Apache forwards API calls to a Flask application. The Flask app connects to a MariaDB database to retrieve or store data.
 
 # Prerequisites
-
-<!-- List what needs to be installed or configured on the VM before this lab
-     will work. Include Docker, Docker Compose, and anything else required. -->
+Before running this project, the following must be installed and configured on the VM. Docker Engine, Docker Compose plugin, Ubuntu 24.04 VM (or compatible Linux environment), Internet access to pull Docker images, A working terminal/VSCode connection to the VM
 
 # Getting Started
-
-<!-- Explain how a new teammate would bring this stack up from a fresh clone.
-     Walk through every command they need to run, in order. -->
-
+To run this project, you first need to clone the repository onto your virtual machine using git clone <your-repo-url>, and then navigate into the project directory using cd inet4031-testlab12. Once inside the directory, you must create your environment file by copying the template file using cp .env.example .env, and then open it with a text editor such as nano .env to fill in the required database credentials. After the environment file is configured, you can build and start the entire application stack by running docker compose up --build. This command will download the required images, build the Flask and Apache containers, and start all services defined in the Docker Compose file. Once everything is running, you can verify the containers are active by using docker compose ps, which will show the status of each service. When you are finished using the application, you can stop all running containers with docker compose down, and if you need to fully reset the environment including the database, you can use docker compose down -v to remove all containers and stored volumes.
 # Configuration
-
-<!-- Explain the .env file: what it is, what variables it contains,
-     and what a teammate needs to provide that is not in this repository. -->
+This project uses a .env file to manage sensitive configuration values such as database credentials. The .env file is not included in the repository because it contains private information that should not be shared publicly or pushed to GitHub. Instead, each user must create their own local copy by copying the provided template file using cp .env.example .env. This file contains variables that are used by both MariaDB and the Flask application. MariaDB uses these values to initialize the database, create the root password, and set up the application user and database. The Flask application uses the same file to connect to the database using the correct host, username, password, and database name. Without properly configuring the .env file, the services will not be able to communicate correctly and the application will fail to run.
 
 # Verification
+To verify that the system is working correctly, run the provided script:
+chmod +x check-lab.sh
+./check-lab.sh
 
-<!-- Describe how to confirm the stack is running correctly.
-     Reference the check script and what a passing run looks like. -->
-
-# Feedback (Optional)
-
-<!-- Do you have any feedback you would like to give us after completing this lab? What are some things you enjoyed? What about others that you felt was lackluster? Or maybe there was something that we missed that you'd love for us to touch on! This will help us improve the INET 4031 lab experience. We appreciate everything we can get!  -->
